@@ -10,10 +10,14 @@
 - 2026-12-03: fase 4. Ventas con transacción, vuelto y bloqueo de vencidos. 72 pruebas pasan, con dos casos de transacción deshecha.
 - 2026-12-03: fase 5. Alertas y reporte del día con fecha inyectada. 79 pruebas pasan.
 - 2026-12-03: fase 6. Cierre de caja. 88 pruebas pasan. También se probó una base dañada y el fin de la entrada.
+- 2026-12-03: fase 7. README, modelo de datos y capturas. El README se siguió en un clon limpio: el programa abre y 88 pruebas pasan.
 
 ## Pendiente
 
-- Fase 7.
+- Fusionar los Pull Requests 1 a 8, en orden.
+- Que la persona dueña ejecute `dotnet test` y recorra el programa.
+- Etiqueta `v1.0.0`.
+- Probar en otro sistema operativo.
 
 ## Decisiones
 
@@ -33,3 +37,4 @@
 - 2026-12-03: comprobar stock, vigencia y estado dos veces: al agregar al carrito, para avisar pronto, y dentro de la transacción, que es la que decide.
 - 2026-12-03: el reporte filtra por un rango de `fecha_hora` y no con `date(fecha_hora)`, para aprovechar el índice.
 - 2026-12-03: el cierre asigna `cierre_id` solo a las ventas en efectivo, que son las que suma el efectivo esperado.
+- 2026-12-03: las capturas muestran la salida real del programa y de las pruebas, pasada a imagen con Edge.
