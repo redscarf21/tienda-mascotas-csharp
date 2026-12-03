@@ -6,10 +6,11 @@
 - 2026-12-03: fase 0. Solución con tres proyectos y uno de pruebas. Compila sin advertencias y `dotnet test` corre vacío.
 - 2026-12-03: fase 1. Esquema, datos de ejemplo e inicialización. 10 pruebas pasan.
 - 2026-12-03: fase 2. Categorías y productos, con sus repositorios y servicios. 44 pruebas pasan.
+- 2026-12-03: fase 3. Entradas, ajustes y menús de productos y stock. 54 pruebas pasan y los menús se recorrieron con entradas válidas e inválidas.
 
 ## Pendiente
 
-- Fases 3 a 7.
+- Fases 4 a 7.
 
 ## Decisiones
 
@@ -23,3 +24,6 @@
 - 2026-12-03: los scripts SQL van incrustados en la DLL de `Data`, para no depender de la carpeta de ejecución.
 - 2026-12-03: un producto nuevo empieza con stock 0 y el stock entra como movimiento, para que el historial siempre cuadre.
 - 2026-12-03: los códigos se guardan en mayúsculas, para que `ali-001` y `ALI-001` sean el mismo.
+- 2026-12-03: agregar un menú de categorías dentro de Productos, porque la ficha pide su CRUD y no le daba pantalla.
+- 2026-12-03: `--debug` muestra el detalle técnico de un error; sin esa opción solo hay un mensaje corto.
+- 2026-12-03: la base `tienda.db` se crea en la carpeta desde donde se ejecuta el programa.
