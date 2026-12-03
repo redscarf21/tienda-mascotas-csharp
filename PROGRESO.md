@@ -8,10 +8,11 @@
 - 2026-12-03: fase 2. Categorías y productos, con sus repositorios y servicios. 44 pruebas pasan.
 - 2026-12-03: fase 3. Entradas, ajustes y menús de productos y stock. 54 pruebas pasan y los menús se recorrieron con entradas válidas e inválidas.
 - 2026-12-03: fase 4. Ventas con transacción, vuelto y bloqueo de vencidos. 72 pruebas pasan, con dos casos de transacción deshecha.
+- 2026-12-03: fase 5. Alertas y reporte del día con fecha inyectada. 79 pruebas pasan.
 
 ## Pendiente
 
-- Fases 5 a 7.
+- Fases 6 y 7.
 
 ## Decisiones
 
@@ -29,3 +30,4 @@
 - 2026-12-03: `--debug` muestra el detalle técnico de un error; sin esa opción solo hay un mensaje corto.
 - 2026-12-03: la base `tienda.db` se crea en la carpeta desde donde se ejecuta el programa.
 - 2026-12-03: comprobar stock, vigencia y estado dos veces: al agregar al carrito, para avisar pronto, y dentro de la transacción, que es la que decide.
+- 2026-12-03: el reporte filtra por un rango de `fecha_hora` y no con `date(fecha_hora)`, para aprovechar el índice.

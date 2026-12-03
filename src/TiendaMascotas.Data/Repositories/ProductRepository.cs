@@ -6,7 +6,7 @@ using TiendaMascotas.Data.Db;
 
 namespace TiendaMascotas.Data.Repositories;
 
-public class ProductRepository(ConnectionFactory connections) : IProductRepository
+public class ProductRepository(ConnectionFactory connections) : IProductRepository, IAlertRepository
 {
     private const string SelectProducts = """
         SELECT p.id, p.codigo, p.nombre, p.presentacion, p.categoria_id, c.nombre,
@@ -72,6 +72,16 @@ public class ProductRepository(ConnectionFactory connections) : IProductReposito
         using var connection = connections.Open();
         return connection.Run("UPDATE productos SET activo = 0 WHERE id = @id AND activo = 1;", ("@id", id)) == 1;
     }
+
+    public IReadOnlyList<Product> GetLowStock() =>
+        Query(SelectProducts + "WHERE p.activo = 1 AND p.stock <= p.stock_minimo ORDER BY p.codigo;");
+
+    // Las fechas yyyy-MM-dd se ordenan bien como texto. NULL no cumple la comparación.
+    public IReadOnlyList<Product> GetExpiringUntil(DateOnly limit) =>
+        Query(SelectProducts + """
+            WHERE p.activo = 1 AND p.fecha_vencimiento <= @limite
+            ORDER BY p.fecha_vencimiento, p.codigo;
+            """, ("@limite", limit.ToSql()));
 
     private static (string, object?)[] Values(Product product) =>
     [

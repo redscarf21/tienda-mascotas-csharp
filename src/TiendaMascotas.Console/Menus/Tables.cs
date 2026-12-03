@@ -24,5 +24,12 @@ public static class Tables
 
     public static string Date(DateOnly? date) => date?.ToString("yyyy-MM-dd") ?? "-";
 
+    public static string Method(PaymentMethod method) => method switch
+    {
+        PaymentMethod.Cash => "Efectivo",
+        PaymentMethod.Card => "Tarjeta",
+        _ => "Billetera"
+    };
+
     public static string Cut(string text, int length) => text.Length <= length ? text : text[..(length - 3)] + "...";
 }
