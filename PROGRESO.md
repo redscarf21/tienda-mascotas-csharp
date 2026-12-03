@@ -12,10 +12,11 @@
 - 2026-12-03: fase 6. Cierre de caja. 88 pruebas pasan. También se probó una base dañada y el fin de la entrada.
 - 2026-12-03: fase 7. README, modelo de datos y capturas. El README se siguió en un clon limpio: el programa abre y 88 pruebas pasan.
 - 2026-12-03: Pull Requests 1 a 8 fusionados. `main` quedó en `086229a`, con 88 pruebas que pasan.
+- 2026-12-03: la persona dueña ejecutó `dotnet test` (88 pruebas pasan) y encontró que dejar vacío el vencimiento cancelaba el alta. Corregido: vacío pregunta si el producto no vence y `x` cancela. Probado con entrada redirigida.
 
 ## Pendiente
 
-- Que la persona dueña ejecute `dotnet test` y recorra el programa.
+- Que la persona dueña recorra la venta y el cierre.
 - Etiqueta `v1.0.0`.
 - Probar en otro sistema operativo.
 
@@ -38,3 +39,4 @@
 - 2026-12-03: el reporte filtra por un rango de `fecha_hora` y no con `date(fecha_hora)`, para aprovechar el índice.
 - 2026-12-03: el cierre asigna `cierre_id` solo a las ventas en efectivo, que son las que suma el efectivo esperado.
 - 2026-12-03: las capturas muestran la salida real del programa y de las pruebas, pasada a imagen con Edge.
+- 2026-12-03: preguntar siempre si un producto sin fecha no vence, y no solo en Alimento, porque esa categoría se puede renombrar.

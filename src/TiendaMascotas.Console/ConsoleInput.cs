@@ -34,19 +34,42 @@ public static class ConsoleInput
             (string text, out long value) => Money.TryParse(text, out value),
             "Escribe un monto como 12.50, con punto y hasta dos decimales.");
 
-    /// <summary>Fecha opcional: un guion significa que no vence.</summary>
-    public static DateOnly? ExpirationDate(string label, string? current = null) =>
-        Parse($"{label} (aaaa-mm-dd, o - si no vence)", current, (string text, out DateOnly? value) =>
+    /// <summary>Fecha de un producto nuevo: vacío pregunta si no vence y x cancela.</summary>
+    public static DateOnly? NewExpirationDate(string label)
+    {
+        while (true)
         {
-            value = null;
-            if (text == "-")
-                return true;
-            var valid = DateOnly.TryParseExact(
-                text, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var date);
-            if (valid)
-                value = date;
-            return valid;
-        }, "Escribe una fecha como 2027-03-15, o -.");
+            var text = Read($"{label} (aaaa-mm-dd, vacío si no vence, x cancela)");
+            if (text.Equals("x", StringComparison.OrdinalIgnoreCase))
+                throw new CancelledException();
+            if (text.Length == 0)
+            {
+                if (Confirm("¿El producto no vence?"))
+                    return null;
+            }
+            else if (TryParseExpiration(text, out var date))
+                return date;
+            else
+                Console.WriteLine("Escribe una fecha como 2027-03-15.");
+        }
+    }
+
+    /// <summary>Cambia una fecha: vacío la conserva y un guion significa que no vence.</summary>
+    public static DateOnly? ExpirationDate(string label, string current) =>
+        Parse<DateOnly?>($"{label} (aaaa-mm-dd, o - si no vence)", current, TryParseExpiration,
+            "Escribe una fecha como 2027-03-15, o -.");
+
+    private static bool TryParseExpiration(string text, out DateOnly? value)
+    {
+        value = null;
+        if (text == "-")
+            return true;
+        var valid = DateOnly.TryParseExact(
+            text, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var date);
+        if (valid)
+            value = date;
+        return valid;
+    }
 
     public static bool Confirm(string label)
     {
