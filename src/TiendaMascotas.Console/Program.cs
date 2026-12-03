@@ -17,15 +17,20 @@ try
     new DatabaseInitializer(connections).Initialize(clock.Today());
 
     var categoryRepository = new CategoryRepository(connections);
+    var productRepository = new ProductRepository(connections);
     var categories = new CategoryService(categoryRepository);
-    var products = new ProductService(new ProductRepository(connections), categoryRepository);
+    var products = new ProductService(productRepository, categoryRepository);
     var stock = new StockService(products, new StockRepository(connections), clock);
     var sales = new SaleService(products, new SaleRepository(connections), clock);
+    var alerts = new AlertService(productRepository, clock);
+    var reports = new ReportService(new ReportRepository(connections), clock);
 
     new Menu("Tienda de mascotas", "Salir", debug,
         new("1", "Productos", new ProductsMenu(products, categories, debug).Run),
         new("2", "Stock", new StockMenu(products, stock, debug).Run),
-        new("3", "Nueva venta", new SaleMenu(sales, debug).Run)).Run();
+        new("3", "Nueva venta", new SaleMenu(sales, debug).Run),
+        new("4", "Alertas", new AlertsMenu(alerts, debug).Run),
+        new("5", "Reportes", new ReportsMenu(reports, debug).Run)).Run();
     Console.WriteLine("Hasta luego.");
     return 0;
 }
