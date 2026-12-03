@@ -11,10 +11,10 @@
 - 2026-12-03: fase 5. Alertas y reporte del día con fecha inyectada. 79 pruebas pasan.
 - 2026-12-03: fase 6. Cierre de caja. 88 pruebas pasan. También se probó una base dañada y el fin de la entrada.
 - 2026-12-03: fase 7. README, modelo de datos y capturas. El README se siguió en un clon limpio: el programa abre y 88 pruebas pasan.
+- 2026-12-03: Pull Requests 1 a 8 fusionados. `main` quedó en `086229a`, con 88 pruebas que pasan.
 
 ## Pendiente
 
-- Fusionar los Pull Requests 1 a 8, en orden.
 - Que la persona dueña ejecute `dotnet test` y recorra el programa.
 - Etiqueta `v1.0.0`.
 - Probar en otro sistema operativo.
