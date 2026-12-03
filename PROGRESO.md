@@ -13,11 +13,11 @@
 - 2026-12-03: fase 7. README, modelo de datos y capturas. El README se siguió en un clon limpio: el programa abre y 88 pruebas pasan.
 - 2026-12-03: Pull Requests 1 a 8 fusionados. `main` quedó en `086229a`, con 88 pruebas que pasan.
 - 2026-12-03: la persona dueña ejecutó `dotnet test` (88 pruebas pasan) y encontró que dejar vacío el vencimiento cancelaba el alta. Corregido: vacío pregunta si el producto no vence y `x` cancela. Probado con entrada redirigida.
+- 2026-12-03: Pull Requests 9 y 10 fusionados. La persona dueña recorrió el cierre de caja sin ventas y dio el proyecto por terminado.
+- 2026-12-03: etiqueta `v1.0.0` en `d9e031d`.
 
 ## Pendiente
 
-- Que la persona dueña recorra la venta y el cierre.
-- Etiqueta `v1.0.0`.
 - Probar en otro sistema operativo.
 
 ## Decisiones
