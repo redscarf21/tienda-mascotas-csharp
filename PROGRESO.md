@@ -3,10 +3,11 @@
 ## Hecho
 
 - 2026-12-03: repositorio y archivos iniciales creados.
+- 2026-12-03: fase 0. Solución con tres proyectos y uno de pruebas. Compila sin advertencias y `dotnet test` corre vacío.
 
 ## Pendiente
 
-- Fases 0 a 7.
+- Fases 1 a 7.
 
 ## Decisiones
 
