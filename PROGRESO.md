@@ -9,10 +9,11 @@
 - 2026-12-03: fase 3. Entradas, ajustes y menús de productos y stock. 54 pruebas pasan y los menús se recorrieron con entradas válidas e inválidas.
 - 2026-12-03: fase 4. Ventas con transacción, vuelto y bloqueo de vencidos. 72 pruebas pasan, con dos casos de transacción deshecha.
 - 2026-12-03: fase 5. Alertas y reporte del día con fecha inyectada. 79 pruebas pasan.
+- 2026-12-03: fase 6. Cierre de caja. 88 pruebas pasan. También se probó una base dañada y el fin de la entrada.
 
 ## Pendiente
 
-- Fases 6 y 7.
+- Fase 7.
 
 ## Decisiones
 
@@ -31,3 +32,4 @@
 - 2026-12-03: la base `tienda.db` se crea en la carpeta desde donde se ejecuta el programa.
 - 2026-12-03: comprobar stock, vigencia y estado dos veces: al agregar al carrito, para avisar pronto, y dentro de la transacción, que es la que decide.
 - 2026-12-03: el reporte filtra por un rango de `fecha_hora` y no con `date(fecha_hora)`, para aprovechar el índice.
+- 2026-12-03: el cierre asigna `cierre_id` solo a las ventas en efectivo, que son las que suma el efectivo esperado.
