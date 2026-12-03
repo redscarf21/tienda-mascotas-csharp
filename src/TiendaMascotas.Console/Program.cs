@@ -20,10 +20,12 @@ try
     var categories = new CategoryService(categoryRepository);
     var products = new ProductService(new ProductRepository(connections), categoryRepository);
     var stock = new StockService(products, new StockRepository(connections), clock);
+    var sales = new SaleService(products, new SaleRepository(connections), clock);
 
     new Menu("Tienda de mascotas", "Salir", debug,
         new("1", "Productos", new ProductsMenu(products, categories, debug).Run),
-        new("2", "Stock", new StockMenu(products, stock, debug).Run)).Run();
+        new("2", "Stock", new StockMenu(products, stock, debug).Run),
+        new("3", "Nueva venta", new SaleMenu(sales, debug).Run)).Run();
     Console.WriteLine("Hasta luego.");
     return 0;
 }
