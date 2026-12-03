@@ -23,6 +23,7 @@ try
     var stock = new StockService(products, new StockRepository(connections), clock);
     var sales = new SaleService(products, new SaleRepository(connections), clock);
     var alerts = new AlertService(productRepository, clock);
+    var closings = new CashClosingService(new CashClosingRepository(connections), clock);
     var reports = new ReportService(new ReportRepository(connections), clock);
 
     new Menu("Tienda de mascotas", "Salir", debug,
@@ -30,7 +31,8 @@ try
         new("2", "Stock", new StockMenu(products, stock, debug).Run),
         new("3", "Nueva venta", new SaleMenu(sales, debug).Run),
         new("4", "Alertas", new AlertsMenu(alerts, debug).Run),
-        new("5", "Reportes", new ReportsMenu(reports, debug).Run)).Run();
+        new("5", "Reportes", new ReportsMenu(reports, debug).Run),
+        new("6", "Cierre de caja", new CashClosingMenu(closings, debug).Run)).Run();
     Console.WriteLine("Hasta luego.");
     return 0;
 }
