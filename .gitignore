@@ -1,0 +1,19 @@
+# Resultados de compilación y de pruebas
+bin/
+obj/
+TestResults/
+
+# Base de datos local
+*.db
+*.db-shm
+*.db-wal
+
+# Configuración local
+.vs/
+.vscode/
+*.user
+.env
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
