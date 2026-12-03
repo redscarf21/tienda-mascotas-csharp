@@ -23,7 +23,7 @@ public class ProductsMenu(ProductService products, CategoryService categories, b
             CategoryId = AskCategory(),
             PriceCents = ConsoleInput.Amount("Precio en soles"),
             MinStock = ConsoleInput.Integer("Stock mínimo"),
-            ExpirationDate = ConsoleInput.ExpirationDate("Vencimiento")
+            ExpirationDate = ConsoleInput.NewExpirationDate("Vencimiento")
         };
         products.Create(product);
         Console.WriteLine("Producto creado con stock 0. Registra su stock en el menú Stock.");
