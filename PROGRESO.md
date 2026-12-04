@@ -16,7 +16,7 @@
 - 2026-12-03: Pull Requests 9 y 10 fusionados. La persona dueña recorrió el cierre de caja sin ventas y dio el proyecto por terminado.
 - 2026-12-03: etiqueta `v1.0.0` en `d9e031d`.
 - 2026-12-03: API, fase 0. Proyecto web conectado a `Core` y `Data`, con la ruta de la base configurable. 6 pruebas de la API y las 88 anteriores pasan. La consola no cambió.
-- 2026-12-03: API, fase 1. Lista paginada y detalle de productos. 34 pruebas de la API y 93 de la tienda pasan, y detectan 21 alteraciones hechas a propósito.
+- 2026-12-03: API, fase 1. Lista paginada y detalle de productos. 34 pruebas de la API y 94 de la tienda pasan, y detectan 21 alteraciones hechas a propósito.
 
 ## Pendiente
 
