@@ -86,7 +86,7 @@ public sealed class CashClosingTests : IDisposable
     [InlineData(-1, 0)]
     [InlineData(0, -1)]
     public void Los_montos_negativos_se_rechazan(long initial, long counted) =>
-        Assert.Throws<BusinessException>(() => _closings.Close(initial, counted));
+        Assert.ThrowsAny<BusinessException>(() => _closings.Close(initial, counted));
 
     [Fact]
     public void Si_falla_al_marcar_las_ventas_no_queda_un_cierre()

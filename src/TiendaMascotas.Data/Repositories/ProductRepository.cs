@@ -146,6 +146,6 @@ public class ProductRepository(ConnectionFactory connections) : IProductReposito
         return result;
     }
 
-    private static BusinessException Duplicate(string code) =>
+    private static ConflictException Duplicate(string code) =>
         new($"Ya existe un producto con el código {code}.");
 }

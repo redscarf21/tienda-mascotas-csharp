@@ -39,7 +39,7 @@ public sealed class StockTests : IDisposable
     {
         var before = Movements();
 
-        Assert.Throws<BusinessException>(() => _stock.AddEntry("ALI-001", quantity));
+        Assert.ThrowsAny<BusinessException>(() => _stock.AddEntry("ALI-001", quantity));
 
         Assert.Equal(20, _products.GetActiveByCode("ALI-001").Stock);
         Assert.Equal(before, Movements());
@@ -58,7 +58,7 @@ public sealed class StockTests : IDisposable
     [Fact]
     public void Un_ajuste_puede_dejar_el_stock_en_cero_pero_no_negativo()
     {
-        Assert.Throws<BusinessException>(() => _stock.Adjust("ALI-001", -21, "Merma"));
+        Assert.ThrowsAny<BusinessException>(() => _stock.Adjust("ALI-001", -21, "Merma"));
         Assert.Equal(20, _products.GetActiveByCode("ALI-001").Stock);
 
         Assert.Equal(0, _stock.Adjust("ALI-001", -20, "Merma").Stock);
@@ -71,21 +71,21 @@ public sealed class StockTests : IDisposable
     {
         var before = Movements();
 
-        Assert.Throws<BusinessException>(() => _stock.Adjust("ALI-001", 1, reason));
+        Assert.ThrowsAny<BusinessException>(() => _stock.Adjust("ALI-001", 1, reason));
 
         Assert.Equal(before, Movements());
     }
 
     [Fact]
     public void Un_ajuste_de_cero_se_rechaza() =>
-        Assert.Throws<BusinessException>(() => _stock.Adjust("ALI-001", 0, "Nada"));
+        Assert.ThrowsAny<BusinessException>(() => _stock.Adjust("ALI-001", 0, "Nada"));
 
     [Fact]
     public void Un_producto_inactivo_o_inexistente_se_rechaza()
     {
         _products.Deactivate("ALI-001");
 
-        Assert.Throws<BusinessException>(() => _stock.AddEntry("ALI-001", 1));
-        Assert.Throws<BusinessException>(() => _stock.AddEntry("NADA", 1));
+        Assert.ThrowsAny<BusinessException>(() => _stock.AddEntry("ALI-001", 1));
+        Assert.ThrowsAny<BusinessException>(() => _stock.AddEntry("NADA", 1));
     }
 }

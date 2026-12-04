@@ -11,7 +11,9 @@ public static class ServiceRegistration
     public static IServiceCollection AddStore(this IServiceCollection services)
     {
         // La ruta se lee al crear el objeto, para que las pruebas puedan cambiarla.
-        services.AddSingleton(provider => new ConnectionFactory(GetDatabasePath(provider)));
+        services.AddSingleton(provider => new ConnectionFactory(
+            GetDatabasePath(provider),
+            provider.GetRequiredService<IConfiguration>().GetValue("Database:TimeoutSeconds", 5)));
         services.AddSingleton<DatabaseInitializer>();
         services.AddSingleton<IClock, SystemClock>();
 

@@ -17,10 +17,11 @@
 - 2026-12-03: etiqueta `v1.0.0` en `d9e031d`.
 - 2026-12-03: API, fase 0. Proyecto web conectado a `Core` y `Data`, con la ruta de la base configurable. 6 pruebas de la API y las 88 anteriores pasan. La consola no cambió.
 - 2026-12-03: API, fase 1. Lista paginada y detalle de productos. 34 pruebas de la API y 94 de la tienda pasan, y detectan 21 alteraciones hechas a propósito.
+- 2026-12-03: API, fase 2. Alta, edición, baja lógica y errores uniformes. 85 pruebas de la API y 94 de la tienda pasan. 26 alteraciones: una era código redundante y las demás se detectan.
 
 ## Pendiente
 
-- API, fase 2: alta, edición, baja y errores uniformes.
+- API, fase 3: entradas, ajustes y ventas.
 - Probar en otro sistema operativo.
 
 ## Decisiones
@@ -50,3 +51,6 @@
 - 2026-12-03: un producto inactivo en una venta responderá `409`; `404` queda para el que no existe.
 - 2026-12-03: la API solo acepta los hosts `localhost` y `127.0.0.1`, porque no tiene autenticación.
 - 2026-12-03: paginar en SQL dentro de una transacción de lectura, para que el total corresponda a la página.
+- 2026-12-03: distinguir en `Core` lo que no existe y los conflictos, para responder `404` o `409` sin mirar el texto del error.
+- 2026-12-03: leer los importes con el texto tal como llega, para rechazar `12.505` en lugar de redondearlo.
+- 2026-12-03: la API espera 5 segundos si la base está ocupada y después responde `503`.

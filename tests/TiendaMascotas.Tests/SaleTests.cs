@@ -77,8 +77,8 @@ public sealed class SaleTests : IDisposable
     {
         _sales.AddItem(_cart, "ALI-001", 15);
 
-        Assert.Throws<BusinessException>(() => _sales.AddItem(_cart, "ALI-001", 6));
-        Assert.Throws<BusinessException>(() => _sales.AddItem(_cart, "ALI-001", int.MaxValue));
+        Assert.ThrowsAny<BusinessException>(() => _sales.AddItem(_cart, "ALI-001", 6));
+        Assert.ThrowsAny<BusinessException>(() => _sales.AddItem(_cart, "ALI-001", int.MaxValue));
 
         Assert.Equal(15, Assert.Single(_cart.Lines).Quantity);
         AssertNothingSaved();
@@ -98,14 +98,14 @@ public sealed class SaleTests : IDisposable
     [InlineData(-1)]
     public void La_cantidad_debe_ser_mayor_que_cero(int quantity)
     {
-        Assert.Throws<BusinessException>(() => _sales.AddItem(_cart, "ALI-001", quantity));
+        Assert.ThrowsAny<BusinessException>(() => _sales.AddItem(_cart, "ALI-001", quantity));
         Assert.True(_cart.IsEmpty);
     }
 
     [Fact]
     public void Un_producto_vencido_se_rechaza_con_un_mensaje_claro()
     {
-        var error = Assert.Throws<BusinessException>(() => _sales.AddItem(_cart, "ALI-005", 1));
+        var error = Assert.ThrowsAny<BusinessException>(() => _sales.AddItem(_cart, "ALI-005", 1));
 
         Assert.Contains("venció el 2026-12-02", error.Message);
         Assert.True(_cart.IsEmpty);
@@ -118,7 +118,7 @@ public sealed class SaleTests : IDisposable
         _sales.Register(_cart, PaymentMethod.Card);
 
         _clock.Now = _clock.Now.AddDays(1);
-        Assert.Throws<BusinessException>(() => _sales.AddItem(new Cart(), "ALI-004", 1));
+        Assert.ThrowsAny<BusinessException>(() => _sales.AddItem(new Cart(), "ALI-004", 1));
     }
 
     [Fact]
@@ -127,7 +127,7 @@ public sealed class SaleTests : IDisposable
         _sales.AddItem(_cart, "ALI-004", 1);
         _clock.Now = _clock.Now.AddDays(1);
 
-        Assert.Throws<BusinessException>(() => _sales.Register(_cart, PaymentMethod.Card));
+        Assert.ThrowsAny<BusinessException>(() => _sales.Register(_cart, PaymentMethod.Card));
         AssertNothingSaved();
     }
 
@@ -146,8 +146,8 @@ public sealed class SaleTests : IDisposable
     {
         _products.Deactivate("ACC-001");
 
-        Assert.Throws<BusinessException>(() => _sales.AddItem(_cart, "ACC-001", 1));
-        Assert.Throws<BusinessException>(() => _sales.AddItem(_cart, "NADA", 1));
+        Assert.ThrowsAny<BusinessException>(() => _sales.AddItem(_cart, "ACC-001", 1));
+        Assert.ThrowsAny<BusinessException>(() => _sales.AddItem(_cart, "NADA", 1));
     }
 
     [Fact]
@@ -155,8 +155,8 @@ public sealed class SaleTests : IDisposable
     {
         _sales.AddItem(_cart, "ALI-001", 1);
 
-        Assert.Throws<BusinessException>(() => _sales.Register(_cart, PaymentMethod.Cash, 1849));
-        Assert.Throws<BusinessException>(() => _sales.Register(_cart, PaymentMethod.Cash));
+        Assert.ThrowsAny<BusinessException>(() => _sales.Register(_cart, PaymentMethod.Cash, 1849));
+        Assert.ThrowsAny<BusinessException>(() => _sales.Register(_cart, PaymentMethod.Cash));
         AssertNothingSaved();
 
         Assert.Equal(0, _sales.Register(_cart, PaymentMethod.Cash, 1850).ChangeCents);
@@ -165,7 +165,7 @@ public sealed class SaleTests : IDisposable
     [Fact]
     public void Una_venta_sin_items_no_se_guarda()
     {
-        Assert.Throws<BusinessException>(() => _sales.Register(_cart, PaymentMethod.Card));
+        Assert.ThrowsAny<BusinessException>(() => _sales.Register(_cart, PaymentMethod.Card));
         AssertNothingSaved();
     }
 
@@ -187,7 +187,7 @@ public sealed class SaleTests : IDisposable
         _sales.AddItem(_cart, "ACC-001", 8);
         _db.Execute("UPDATE productos SET stock = 7 WHERE codigo = 'ACC-001'");
 
-        Assert.Throws<BusinessException>(() => _sales.Register(_cart, PaymentMethod.Card));
+        Assert.ThrowsAny<BusinessException>(() => _sales.Register(_cart, PaymentMethod.Card));
 
         AssertNothingSaved();
         Assert.Equal(7, Stock("ACC-001"));

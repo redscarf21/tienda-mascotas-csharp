@@ -21,7 +21,7 @@ public sealed class ProductPageTests : IDisposable
     [InlineData(1, 101)]
     public void Rechaza_paginas_fuera_de_rango(int page, int size)
     {
-        Assert.Throws<BusinessException>(() => _products.GetPage(null, false, page, size));
+        Assert.ThrowsAny<BusinessException>(() => _products.GetPage(null, false, page, size));
     }
 
     [Fact]
