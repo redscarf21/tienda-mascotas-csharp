@@ -5,10 +5,25 @@ namespace TiendaMascotas.Core.Services;
 
 public class ProductService(IProductRepository products, ICategoryRepository categories)
 {
+    public const int MaxPageSize = 100;
+
     public IReadOnlyList<Product> GetActive() => products.GetActive();
 
     public IReadOnlyList<Product> Search(string text) =>
         products.SearchActive(Validation.RequiredText(text, "búsqueda"));
+
+    /// <summary>Lista paginada. Sin texto, incluye todos los nombres.</summary>
+    public ProductPage GetPage(string? text, bool includeInactive, int page, int size)
+    {
+        if (page < 1)
+            throw new BusinessException("La página mínima es 1.");
+        if (size is < 1 or > MaxPageSize)
+            throw new BusinessException($"El tamaño de página va de 1 a {MaxPageSize}.");
+        return products.GetPage(Validation.OptionalText(text, "búsqueda", Validation.MaxTextLength), includeInactive, page, size);
+    }
+
+    /// <summary>Devuelve también los inactivos. Si no existe, devuelve null.</summary>
+    public Product? GetById(long id) => products.GetById(id);
 
     public Product GetActiveByCode(string code)
     {
