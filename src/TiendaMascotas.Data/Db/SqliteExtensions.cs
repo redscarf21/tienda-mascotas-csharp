@@ -45,6 +45,16 @@ internal static class SqliteExtensions
     public static DateOnly ToDate(string text) =>
         DateOnly.ParseExact(text, DateFormat, CultureInfo.InvariantCulture);
 
+    public static DateTime ToDateTime(string text) =>
+        DateTime.ParseExact(text, DateTimeFormat, CultureInfo.InvariantCulture);
+
+    /// <summary>Primer y último segundo del día, para filtrar por fecha_hora con su índice.</summary>
+    public static (string, object?)[] DayRange(this DateOnly date) =>
+    [
+        ("@desde", date.ToDateTime(TimeOnly.MinValue).ToSql()),
+        ("@hasta", date.ToDateTime(TimeOnly.MaxValue).ToSql())
+    ];
+
     public static bool IsDuplicate(this SqliteException error) =>
         error.SqliteExtendedErrorCode == UniqueViolation;
 

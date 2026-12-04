@@ -9,9 +9,9 @@ namespace TiendaMascotas.Api.Controllers;
 
 [ApiController]
 [Route("api/productos")]
-public class ProductsController(ProductService products) : ControllerBase
+public class ProductsController(ProductService products, StockService stock) : ControllerBase
 {
-    private const string BodyRequired = "El cuerpo de la petición es obligatorio.";
+    internal const string BodyRequired = "El cuerpo de la petición es obligatorio.";
 
     [HttpGet]
     public ActionResult<ProductPageResponse> GetPage(
@@ -59,6 +59,14 @@ public class ProductsController(ProductService products) : ControllerBase
         products.Deactivate(id);
         return NoContent();
     }
+
+    [HttpPost("{id}/entradas")]
+    public ActionResult<ProductResponse> AddEntry(long id, [Required(ErrorMessage = BodyRequired)] StockEntryRequest request) =>
+        stock.AddEntry(id, request.Quantity!.Value).ToResponse();
+
+    [HttpPost("{id}/ajustes")]
+    public ActionResult<ProductResponse> Adjust(long id, [Required(ErrorMessage = BodyRequired)] StockAdjustmentRequest request) =>
+        stock.Adjust(id, request.Quantity!.Value, request.Reason!).ToResponse();
 
     private ProductResponse Find(long id) =>
         products.GetById(id)?.ToResponse() ?? throw new NotFoundException($"No existe un producto con el id {id}.");

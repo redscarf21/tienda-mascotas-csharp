@@ -25,6 +25,9 @@ public class ProductService(IProductRepository products, ICategoryRepository cat
     /// <summary>Devuelve también los inactivos. Si no existe, devuelve null.</summary>
     public Product? GetById(long id) => products.GetById(id);
 
+    public Product GetActiveById(long id) =>
+        products.GetById(id) is { IsActive: true } product ? product : throw Missing();
+
     public Product GetActiveByCode(string code)
     {
         code = Validation.Code(code);
@@ -41,7 +44,7 @@ public class ProductService(IProductRepository products, ICategoryRepository cat
     public void Update(Product product)
     {
         if (!products.Update(Validate(product)))
-            throw new NotFoundException("El producto no existe o está inactivo.");
+            throw Missing();
     }
 
     public void Deactivate(string code) => Deactivate(GetActiveByCode(code).Id);
@@ -49,8 +52,10 @@ public class ProductService(IProductRepository products, ICategoryRepository cat
     public void Deactivate(long id)
     {
         if (!products.Deactivate(id))
-            throw new NotFoundException("El producto no existe o está inactivo.");
+            throw Missing();
     }
+
+    private static NotFoundException Missing() => new("El producto no existe o está inactivo.");
 
     private Product Validate(Product product)
     {

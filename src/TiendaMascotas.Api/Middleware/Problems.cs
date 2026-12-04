@@ -6,6 +6,9 @@ namespace TiendaMascotas.Api.Middleware;
 /// <summary>Título y detalle en español para cualquier error.</summary>
 public static class Problems
 {
+    // Nombre del parámetro del cuerpo en todos los controladores.
+    private const string BodyParameter = "request";
+
     public static void Customize(ProblemDetailsContext context)
     {
         var problem = context.ProblemDetails;
@@ -21,6 +24,10 @@ public static class Problems
     /// <summary>Errores de validación. Los del lector de JSON se cambian por un mensaje en español.</summary>
     public static IActionResult Validation(ActionContext context)
     {
+        // Si el JSON no se pudo leer, ASP.NET también da el cuerpo por ausente. Ese aviso sobra.
+        if (context.ModelState.Any(entry => entry.Key != BodyParameter && entry.Value?.Errors.Count > 0))
+            context.ModelState.Remove(BodyParameter);
+
         foreach (var (_, entry) in context.ModelState)
         {
             for (var index = 0; index < entry.Errors.Count; index++)
