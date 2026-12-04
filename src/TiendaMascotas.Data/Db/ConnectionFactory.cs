@@ -6,11 +6,13 @@ public class ConnectionFactory
 {
     private readonly string _connectionString;
 
-    public ConnectionFactory(string databasePath)
+    /// <param name="timeoutSeconds">Cuánto esperar si otra conexión tiene la base ocupada.</param>
+    public ConnectionFactory(string databasePath, int timeoutSeconds = 30)
     {
         _connectionString = new SqliteConnectionStringBuilder
         {
             DataSource = databasePath,
+            DefaultTimeout = timeoutSeconds,
             // Sin pool, el archivo queda libre al cerrar la conexión.
             Pooling = false
         }.ToString();

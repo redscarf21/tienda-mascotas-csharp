@@ -29,9 +29,9 @@ public class ProductService(IProductRepository products, ICategoryRepository cat
     {
         code = Validation.Code(code);
         var product = products.GetByCode(code)
-            ?? throw new BusinessException($"No existe un producto con el código {code}.");
+            ?? throw new NotFoundException($"No existe un producto con el código {code}.");
         if (!product.IsActive)
-            throw new BusinessException($"El producto {code} está inactivo.");
+            throw new ConflictException($"El producto {code} está inactivo.");
         return product;
     }
 
@@ -41,10 +41,16 @@ public class ProductService(IProductRepository products, ICategoryRepository cat
     public void Update(Product product)
     {
         if (!products.Update(Validate(product)))
-            throw new BusinessException("El producto no existe o está inactivo.");
+            throw new NotFoundException("El producto no existe o está inactivo.");
     }
 
-    public void Deactivate(string code) => products.Deactivate(GetActiveByCode(code).Id);
+    public void Deactivate(string code) => Deactivate(GetActiveByCode(code).Id);
+
+    public void Deactivate(long id)
+    {
+        if (!products.Deactivate(id))
+            throw new NotFoundException("El producto no existe o está inactivo.");
+    }
 
     private Product Validate(Product product)
     {

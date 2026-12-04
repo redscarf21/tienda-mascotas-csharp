@@ -1,26 +1,41 @@
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
-using Microsoft.AspNetCore.Mvc;
-using TiendaMascotas.Core.Services;
 
 namespace TiendaMascotas.Api.Dtos;
 
-public record ProductQuery
+/// <summary>Datos para crear o actualizar un producto. El stock no está: solo cambia con movimientos.</summary>
+public record ProductRequest
 {
-    [FromQuery(Name = "buscar")]
-    [StringLength(100, ErrorMessage = "La búsqueda admite hasta {1} caracteres.")]
-    public string? Search { get; init; }
+    [JsonPropertyName("codigo")]
+    [Required(ErrorMessage = "El código es obligatorio.")]
+    [StringLength(100, ErrorMessage = "El código admite hasta {1} caracteres.")]
+    public string? Code { get; init; }
 
-    [FromQuery(Name = "incluirInactivos")]
-    public bool IncludeInactive { get; init; }
+    [JsonPropertyName("nombre")]
+    [Required(ErrorMessage = "El nombre es obligatorio.")]
+    [StringLength(100, ErrorMessage = "El nombre admite hasta {1} caracteres.")]
+    public string? Name { get; init; }
 
-    [FromQuery(Name = "pagina")]
-    [Range(1, int.MaxValue, ErrorMessage = "La página mínima es 1.")]
-    public int Page { get; init; } = 1;
+    [JsonPropertyName("presentacion")]
+    [StringLength(60, ErrorMessage = "La presentación admite hasta {1} caracteres.")]
+    public string? Presentation { get; init; }
 
-    [FromQuery(Name = "tamano")]
-    [Range(1, ProductService.MaxPageSize, ErrorMessage = "El tamaño de página va de {1} a {2}.")]
-    public int Size { get; init; } = 20;
+    [JsonPropertyName("categoriaId")]
+    [Required(ErrorMessage = "La categoría es obligatoria.")]
+    public long? CategoryId { get; init; }
+
+    [JsonPropertyName("precio")]
+    [Required(ErrorMessage = "El precio es obligatorio.")]
+    [ValidAmount]
+    public Amount? Price { get; init; }
+
+    [JsonPropertyName("stockMinimo")]
+    [Required(ErrorMessage = "El stock mínimo es obligatorio.")]
+    [Range(0, int.MaxValue, ErrorMessage = "El stock mínimo no puede ser negativo.")]
+    public int? MinStock { get; init; }
+
+    [JsonPropertyName("fechaVencimiento")]
+    public DateOnly? ExpirationDate { get; init; }
 }
 
 public record ProductResponse

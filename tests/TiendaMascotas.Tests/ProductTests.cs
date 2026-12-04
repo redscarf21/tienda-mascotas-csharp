@@ -55,7 +55,7 @@ public sealed class ProductTests : IDisposable
     [Fact]
     public void Codigo_duplicado_al_crear_da_un_mensaje_claro()
     {
-        var error = Assert.Throws<BusinessException>(
+        var error = Assert.ThrowsAny<BusinessException>(
             () => _products.Create(NewProduct() with { Code = "ali-001" }));
 
         Assert.Equal("Ya existe un producto con el código ALI-001.", error.Message);
@@ -67,25 +67,25 @@ public sealed class ProductTests : IDisposable
     {
         var product = _products.GetActiveByCode("ALI-002");
 
-        Assert.Throws<BusinessException>(() => _products.Update(product with { Code = "ALI-001" }));
+        Assert.ThrowsAny<BusinessException>(() => _products.Update(product with { Code = "ALI-001" }));
     }
 
     [Theory]
     [InlineData(0)]
     [InlineData(-100)]
     public void El_precio_debe_ser_mayor_que_cero(long price) =>
-        Assert.Throws<BusinessException>(() => _products.Create(NewProduct() with { PriceCents = price }));
+        Assert.ThrowsAny<BusinessException>(() => _products.Create(NewProduct() with { PriceCents = price }));
 
     [Fact]
     public void Rechaza_textos_vacios_o_largos_y_datos_invalidos()
     {
-        Assert.Throws<BusinessException>(() => _products.Create(NewProduct() with { Code = " " }));
-        Assert.Throws<BusinessException>(() => _products.Create(NewProduct() with { Name = "" }));
-        Assert.Throws<BusinessException>(() => _products.Create(NewProduct() with { Name = new string('a', 101) }));
-        Assert.Throws<BusinessException>(
+        Assert.ThrowsAny<BusinessException>(() => _products.Create(NewProduct() with { Code = " " }));
+        Assert.ThrowsAny<BusinessException>(() => _products.Create(NewProduct() with { Name = "" }));
+        Assert.ThrowsAny<BusinessException>(() => _products.Create(NewProduct() with { Name = new string('a', 101) }));
+        Assert.ThrowsAny<BusinessException>(
             () => _products.Create(NewProduct() with { Presentation = new string('a', 61) }));
-        Assert.Throws<BusinessException>(() => _products.Create(NewProduct() with { CategoryId = 99 }));
-        Assert.Throws<BusinessException>(() => _products.Create(NewProduct() with { MinStock = -1 }));
+        Assert.ThrowsAny<BusinessException>(() => _products.Create(NewProduct() with { CategoryId = 99 }));
+        Assert.ThrowsAny<BusinessException>(() => _products.Create(NewProduct() with { MinStock = -1 }));
         _products.Create(NewProduct() with { Name = new string('a', 100), Presentation = new string('a', 60) });
     }
 
@@ -109,7 +109,7 @@ public sealed class ProductTests : IDisposable
 
         Assert.DoesNotContain(_products.GetActive(), p => p.Code == "ALI-001");
         Assert.Empty(_products.Search("ALI-001"));
-        Assert.Throws<BusinessException>(() => _products.GetActiveByCode("ALI-001"));
+        Assert.ThrowsAny<BusinessException>(() => _products.GetActiveByCode("ALI-001"));
         Assert.Equal(1, _db.Scalar("SELECT COUNT(*) FROM productos WHERE codigo = 'ALI-001' AND activo = 0"));
     }
 
@@ -135,9 +135,9 @@ public sealed class ProductTests : IDisposable
     [Fact]
     public void No_se_repite_ni_se_elimina_una_categoria_en_uso()
     {
-        Assert.Throws<BusinessException>(() => _categories.Create("Alimento"));
-        Assert.Throws<BusinessException>(() => _categories.Rename(2, "Alimento"));
-        Assert.Throws<BusinessException>(() => _categories.Delete(1));
-        Assert.Throws<BusinessException>(() => _categories.Delete(99));
+        Assert.ThrowsAny<BusinessException>(() => _categories.Create("Alimento"));
+        Assert.ThrowsAny<BusinessException>(() => _categories.Rename(2, "Alimento"));
+        Assert.ThrowsAny<BusinessException>(() => _categories.Delete(1));
+        Assert.ThrowsAny<BusinessException>(() => _categories.Delete(99));
     }
 }
