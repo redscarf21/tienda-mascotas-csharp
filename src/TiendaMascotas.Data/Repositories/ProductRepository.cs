@@ -27,6 +27,27 @@ public class ProductRepository(ConnectionFactory connections) : IProductReposito
             ORDER BY p.codigo;
             """, ("@texto", text));
 
+    public ProductPage GetPage(string? text, bool includeInactive, int page, int size)
+    {
+        const string filter = """
+            WHERE (@inactivos = 1 OR p.activo = 1)
+              AND (@texto IS NULL OR instr(lower(p.codigo), lower(@texto)) > 0 OR instr(lower(p.nombre), lower(@texto)) > 0)
+
+            """;
+        (string, object?)[] parameters = [("@inactivos", includeInactive ? 1 : 0), ("@texto", text)];
+
+        using var connection = connections.Open();
+        // Una sola transacción, para que el total corresponda a la página.
+        using var transaction = connection.BeginTransaction(deferred: true);
+        var total = connection.Scalar("SELECT COUNT(*) FROM productos p " + filter, parameters);
+        var items = Query(connection, SelectProducts + filter + "ORDER BY p.codigo LIMIT @tamano OFFSET @salto;",
+            [.. parameters, ("@tamano", size), ("@salto", (page - 1L) * size)]);
+        return new ProductPage(items, (int)total);
+    }
+
+    public Product? GetById(long id) =>
+        Query(SelectProducts + "WHERE p.id = @id;", ("@id", id)).SingleOrDefault();
+
     public Product? GetByCode(string code) =>
         Query(SelectProducts + "WHERE p.codigo = @codigo;", ("@codigo", code)).SingleOrDefault();
 
@@ -97,6 +118,11 @@ public class ProductRepository(ConnectionFactory connections) : IProductReposito
     private List<Product> Query(string sql, params (string, object?)[] parameters)
     {
         using var connection = connections.Open();
+        return Query(connection, sql, parameters);
+    }
+
+    private static List<Product> Query(SqliteConnection connection, string sql, params (string, object?)[] parameters)
+    {
         using var command = connection.Command(sql, parameters);
         using var reader = command.ExecuteReader();
         var result = new List<Product>();

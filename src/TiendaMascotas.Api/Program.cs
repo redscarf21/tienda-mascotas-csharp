@@ -11,7 +11,7 @@ builder.Host.UseDefaultServiceProvider(options =>
     options.ValidateOnBuild = true;
     options.ValidateScopes = true;
 });
-builder.Services.AddControllers();
+builder.Services.AddControllers(options => options.ModelBindingMessageProvider.UseSpanish());
 builder.Services.AddProblemDetails();
 builder.Services.AddStore();
 
