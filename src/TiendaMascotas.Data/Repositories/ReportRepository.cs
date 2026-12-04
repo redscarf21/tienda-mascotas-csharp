@@ -9,11 +9,7 @@ public class ReportRepository(ConnectionFactory connections) : IReportRepository
     public DailyReport GetDaily(DateOnly date)
     {
         // Un rango sobre fecha_hora aprovecha su índice; date(fecha_hora) no podría.
-        (string, object?)[] day =
-        [
-            ("@desde", date.ToDateTime(TimeOnly.MinValue).ToSql()),
-            ("@hasta", date.AddDays(1).ToDateTime(TimeOnly.MinValue).ToSql())
-        ];
+        var day = date.DayRange();
 
         using var connection = connections.Open();
 
@@ -21,7 +17,7 @@ public class ReportRepository(ConnectionFactory connections) : IReportRepository
         using (var command = connection.Command("""
             SELECT metodo_pago, COUNT(*), SUM(total_centimos)
             FROM ventas
-            WHERE fecha_hora >= @desde AND fecha_hora < @hasta
+            WHERE fecha_hora >= @desde AND fecha_hora <= @hasta
             GROUP BY metodo_pago
             ORDER BY metodo_pago;
             """, day))
@@ -38,7 +34,7 @@ public class ReportRepository(ConnectionFactory connections) : IReportRepository
             FROM detalle_venta d
             JOIN ventas v ON v.id = d.venta_id
             JOIN productos p ON p.id = d.producto_id
-            WHERE v.fecha_hora >= @desde AND v.fecha_hora < @hasta
+            WHERE v.fecha_hora >= @desde AND v.fecha_hora <= @hasta
             GROUP BY p.id
             ORDER BY unidades DESC, p.codigo
             LIMIT 5;

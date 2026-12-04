@@ -13,12 +13,12 @@ public class SaleService(ProductService products, ISaleRepository sales, IClock 
 
         var product = products.GetActiveByCode(code);
         if (product.IsExpired(clock.Today()))
-            throw new BusinessException($"{product.Name} venció el {product.ExpirationDate:yyyy-MM-dd} y no se puede vender.");
+            throw new ConflictException($"{product.Name} venció el {product.ExpirationDate:yyyy-MM-dd} y no se puede vender.");
 
         // Se resta en vez de sumar para no pasar el límite de int.
         var available = product.Stock - cart.QuantityOf(product.Id);
         if (quantity > available)
-            throw new BusinessException($"Stock insuficiente de {product.Name}. Puedes agregar hasta {Math.Max(available, 0)}.");
+            throw new ConflictException($"Stock insuficiente de {product.Name}. Puedes agregar hasta {Math.Max(available, 0)}.");
 
         cart.Add(product, quantity);
     }
@@ -49,4 +49,9 @@ public class SaleService(ProductService products, ISaleRepository sales, IClock 
         };
         return sale with { Id = sales.Register(sale) };
     }
+
+    /// <summary>Si no existe, devuelve null.</summary>
+    public Sale? GetById(long id) => sales.GetById(id);
+
+    public IReadOnlyList<Sale> GetByDay(DateOnly date) => sales.GetByDay(date);
 }

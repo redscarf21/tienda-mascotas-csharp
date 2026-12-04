@@ -19,9 +19,11 @@
 - 2026-12-03: API, fase 1. Lista paginada y detalle de productos. 34 pruebas de la API y 94 de la tienda pasan, y detectan 21 alteraciones hechas a propósito.
 - 2026-12-03: API, fase 2. Alta, edición, baja lógica y errores uniformes. 85 pruebas de la API y 94 de la tienda pasan. 26 alteraciones: una era código redundante y las demás se detectan.
 
+- 2026-12-03: API, fase 3. Entradas, ajustes y ventas, con consulta de una venta y de las de un día. 161 pruebas de la API y 94 de la tienda pasan, incluidas diez rondas de dos ventas a la vez por la última unidad. 27 alteraciones: una sobrevivió y se reforzó su prueba.
+
 ## Pendiente
 
-- API, fase 3: entradas, ajustes y ventas.
+- API, fase 4: alertas, reportes y cierre de caja.
 - Probar en otro sistema operativo.
 
 ## Decisiones
@@ -54,3 +56,7 @@
 - 2026-12-03: distinguir en `Core` lo que no existe y los conflictos, para responder `404` o `409` sin mirar el texto del error.
 - 2026-12-03: leer los importes con el texto tal como llega, para rechazar `12.505` en lugar de redondearlo.
 - 2026-12-03: la API espera 5 segundos si la base está ocupada y después responde `503`.
+- 2026-12-03: en entradas y ajustes, un producto inactivo responde `404`, igual que al editarlo. En una venta responde `409`.
+- 2026-12-03: vencido, sin stock y stock negativo pasan a ser conflictos en `Core`, y la API responde `409`.
+- 2026-12-03: una venta admite hasta 100 ítems, para limitar el trabajo por petición.
+- 2026-12-03: el día se filtra hasta su último segundo y no hasta el día siguiente, para que `9999-12-31` no falle.
