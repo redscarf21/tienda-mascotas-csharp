@@ -15,9 +15,11 @@
 - 2026-12-03: la persona dueña ejecutó `dotnet test` (88 pruebas pasan) y encontró que dejar vacío el vencimiento cancelaba el alta. Corregido: vacío pregunta si el producto no vence y `x` cancela. Probado con entrada redirigida.
 - 2026-12-03: Pull Requests 9 y 10 fusionados. La persona dueña recorrió el cierre de caja sin ventas y dio el proyecto por terminado.
 - 2026-12-03: etiqueta `v1.0.0` en `d9e031d`.
+- 2026-12-03: API, fase 0. Proyecto web conectado a `Core` y `Data`, con la ruta de la base configurable. 6 pruebas de la API y las 88 anteriores pasan. La consola no cambió.
 
 ## Pendiente
 
+- API, fase 1: consulta de productos.
 - Probar en otro sistema operativo.
 
 ## Decisiones
@@ -40,3 +42,9 @@
 - 2026-12-03: el cierre asigna `cierre_id` solo a las ventas en efectivo, que son las que suma el efectivo esperado.
 - 2026-12-03: las capturas muestran la salida real del programa y de las pruebas, pasada a imagen con Edge.
 - 2026-12-03: preguntar siempre si un producto sin fecha no vence, y no solo en Alimento, porque esa categoría se puede renombrar.
+- 2026-12-03: API en la misma solución, para reutilizar `Core` y `Data`.
+- 2026-12-03: en la API, clases en inglés y rutas y JSON en español.
+- 2026-12-03: la API usa su propia base, `tienda-api.db`, y no la de la consola.
+- 2026-12-03: crear las pruebas de la API desde la fase 0, para probar cada fase.
+- 2026-12-03: un producto inactivo en una venta responderá `409`; `404` queda para el que no existe.
+- 2026-12-03: la API solo acepta los hosts `localhost` y `127.0.0.1`, porque no tiene autenticación.
