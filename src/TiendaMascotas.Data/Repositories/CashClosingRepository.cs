@@ -37,6 +37,7 @@ public class CashClosingRepository(ConnectionFactory connections) : ICashClosing
             """, ("@cierre", id));
 
         transaction.Commit();
-        return closing with { Id = id };
+        // La fecha tal como quedó guardada: sin fracciones de segundo ni zona horaria.
+        return closing with { Id = id, Date = SqliteExtensions.ToDateTime(date.ToSql()) };
     }
 }

@@ -21,9 +21,12 @@
 
 - 2026-12-03: API, fase 3. Entradas, ajustes y ventas, con consulta de una venta y de las de un día. 161 pruebas de la API y 94 de la tienda pasan, incluidas diez rondas de dos ventas a la vez por la última unidad. 27 alteraciones: una sobrevivió y se reforzó su prueba.
 
+- 2026-12-04: API, fase 4. Alertas, reporte del día y cierre de caja, comparados con los servicios de la consola sobre la misma base. 201 pruebas de la API y 94 de la tienda pasan. 24 alteraciones: una sobrevivió y se quitó el código repetido que la permitía.
+- 2026-12-04: con la API real, el cierre devolvía la hora con fracciones de segundo y zona horaria. Ahora devuelve la fecha guardada, con una prueba que usa un reloj con esos datos.
+
 ## Pendiente
 
-- API, fase 4: alertas, reportes y cierre de caja.
+- API, fase 5: documentación OpenAPI con ejemplos.
 - Probar en otro sistema operativo.
 
 ## Decisiones
@@ -60,3 +63,6 @@
 - 2026-12-03: vencido, sin stock y stock negativo pasan a ser conflictos en `Core`, y la API responde `409`.
 - 2026-12-03: una venta admite hasta 100 ítems, para limitar el trabajo por petición.
 - 2026-12-03: el día se filtra hasta su último segundo y no hasta el día siguiente, para que `9999-12-31` no falle.
+- 2026-12-04: `dias` en las alertas va de 0 a 365, con 30 por defecto, como en la consola.
+- 2026-12-04: el reporte sin fecha es el de hoy.
+- 2026-12-04: el cierre responde `201` sin `Location`, porque no hay una ruta para consultar un cierre.
